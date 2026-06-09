@@ -1,0 +1,23 @@
+pipeline{
+	agent any
+	stages{
+		stage('Checkout'){
+			steps{
+				git branch : 'main', url: 'https://github.com/ShivDayalSingh02/Wipro_SDET_MileStone.git'
+			}
+		}
+		stage('Test'){
+			steps{
+				bat 'mvn test'
+			}
+		}
+	}
+	post {
+		success{
+			echo 'Build Successful'
+		}
+		failure{
+			echo 'Build Failed'
+		}
+	}
+}
